@@ -1,0 +1,15 @@
+# Mojo build output
+build/
+*.so
+
+# Test binaries
+tests/smoke_intercept
+tests/libfake_cudart.so
+
+# Pixi env
+.pixi/
+
+# Editor
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,19 @@
+[workspace]
+authors = ["Adam Kruger <adam@revelry-inc.com>", "Light of Baldr LLC"]
+channels = ["https://conda.modular.com/max-nightly", "conda-forge"]
+name = "mojo-cudart-shim"
+description = "Pure-Mojo LD_PRELOAD interceptor that caps the GPU memory reported by the CUDA runtime / driver APIs. Built for MAX Engine on unified-memory hosts (DGX Spark / Grace-Blackwell)."
+platforms = ["linux-aarch64", "linux-64"]
+version = "0.1.0"
+license = "Apache-2.0"
+
+[tasks]
+build = "mojo build src/shim.mojo --emit shared-lib -o build/libcudart-shim.so"
+verify = "nm -D build/libcudart-shim.so | grep -E 'cuda|cuMem|cuDevice'"
+clean = "rm -f build/libcudart-shim.so"
+
+[dependencies]
+# Mojo 1.0.0b1 is the current stable beta (released 2026-05-07).
+# Same toolchain pin as the rest of the lightofbaldr Mojo stack.
+mojo = ">=1.0.0b1"
+max = ">=26.2"
